@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+isl_env/
+venv/
+.venv/
+env/
+
+# Original video datasets
+dataset/
+*.mp4
+*.avi
+*.mov
+
+# Extracted data and generated outputs
+landmark_data/
+dynamic_selection/
+visual_inspection/
+quality_reports/
+validation_reports/
+metadata/
+logs/
+transition_aware_experiment/
+
+# Model files
+*.task
+*.tflite
+*.onnx
+*.pt
+*.pth
+*.ckpt
+
+# Temporary and generated files
+*.npz
+*.npy
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
