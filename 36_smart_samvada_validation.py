@@ -24,6 +24,7 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+from config import PROJECT_ROOT, LETTER_A_VIDEO_DIR, LETTER_A_METADATA_DIR, SELECTED_FRAMES_DIR, LETTER_A_LANDMARK_DIR, TRANSITION_EXPERIMENT_DIR, EXPERIMENT7_LANDMARKS_DIR, ANNOTATION_MANIFEST_PATH, VALIDATION_REPORTS_DIR
 
 try:
     import cv2
@@ -35,14 +36,13 @@ except ImportError as exc:  # pragma: no cover - runtime environment message
     ) from exc
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-SOURCE_DIR = PROJECT_ROOT / "dataset" / "A"
-METADATA_DIR = PROJECT_ROOT / "metadata" / "A"
-SELECTED_DIR = PROJECT_ROOT / "dynamic_selection" / "A" / "selected_frames"
-LANDMARK_DIR = PROJECT_ROOT / "landmark_data" / "A"
-EXPERIMENT_DIR = PROJECT_ROOT / "transition_aware_experiment"
-EXPERIMENT7_LANDMARK_DIR = EXPERIMENT_DIR / "experiment7_landmarks"
-ANNOTATION_MANIFEST = METADATA_DIR / "annotation_manifest_draft.csv"
+SOURCE_DIR = LETTER_A_VIDEO_DIR
+METADATA_DIR = LETTER_A_METADATA_DIR
+SELECTED_DIR = SELECTED_FRAMES_DIR
+LANDMARK_DIR = LETTER_A_LANDMARK_DIR
+EXPERIMENT_DIR = TRANSITION_EXPERIMENT_DIR
+EXPERIMENT7_LANDMARK_DIR = EXPERIMENT7_LANDMARKS_DIR
+ANNOTATION_MANIFEST = ANNOTATION_MANIFEST_PATH
 
 # MediaPipe hand skeleton connections (21 landmarks).
 HAND_EDGES = [
@@ -775,7 +775,7 @@ def main() -> int:
         return 2
 
     run_id = datetime.now().strftime("pilot_%Y%m%d_%H%M%S")
-    out_dir = PROJECT_ROOT / "validation_reports" / run_id
+    out_dir = VALIDATION_REPORTS_DIR / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
 
     print("=" * 72)

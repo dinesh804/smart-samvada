@@ -17,6 +17,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+from config import PROJECT_ROOT, LETTER_A_VIDEO_DIR, ANNOTATION_MANIFEST_PATH
 
 VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov", ".mkv", ".webm"}
 VARIANT_RE = re.compile(r"^(?P<label>.+)_\(Sign_(?P<number>\d+)\)$", re.IGNORECASE)
@@ -61,9 +62,9 @@ def parse_filename(stem: str) -> dict[str, str]:
 
 
 def main() -> int:
-    project_root = Path.cwd()
-    dataset_dir = project_root / "dataset" / "A"
-    output_dir = project_root / "metadata" / "A"
+    project_root = PROJECT_ROOT
+    dataset_dir = LETTER_A_VIDEO_DIR
+    output_dir = ANNOTATION_MANIFEST_PATH.parent
 
     if not dataset_dir.is_dir():
         print(f"ERROR: Dataset folder not found: {dataset_dir}", file=sys.stderr)
@@ -101,7 +102,7 @@ def main() -> int:
         })
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = output_dir / "annotation_manifest_draft.csv"
+    csv_path = ANNOTATION_MANIFEST_PATH
     json_path = output_dir / "annotation_manifest_summary.json"
 
     fieldnames = [

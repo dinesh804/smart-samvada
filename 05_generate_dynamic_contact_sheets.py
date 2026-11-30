@@ -2,15 +2,14 @@
 import cv2
 import math
 from pathlib import Path
+from config import SELECTED_FRAMES_DIR, LETTER_A_VISUAL_INSPECTION_DIR
 
 # --------------------------------------------------
 # CONFIGURATION
 # --------------------------------------------------
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-
-INPUT_DIR = PROJECT_ROOT / "dynamic_selection/A/selected_frames"
-OUTPUT_DIR = PROJECT_ROOT / "visual_inspection/A/dynamic_contact_sheets"
+INPUT_DIR = SELECTED_FRAMES_DIR
+OUTPUT_DIR = LETTER_A_VISUAL_INSPECTION_DIR / "dynamic_contact_sheets"
 
 FRAMES_PER_ROW = 5
 THUMB_WIDTH = 320

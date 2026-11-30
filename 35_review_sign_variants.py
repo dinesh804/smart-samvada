@@ -8,10 +8,10 @@ from pathlib import Path
 import csv
 import cv2
 import numpy as np
+from config import LETTER_A_VIDEO_DIR, LETTER_A_VISUAL_INSPECTION_DIR
 
-ROOT = Path(__file__).resolve().parent
-VIDEO_DIR = ROOT / "dataset" / "A"
-OUTPUT_DIR = ROOT / "visual_inspection" / "A" / "annotation_review"
+VIDEO_DIR = LETTER_A_VIDEO_DIR
+OUTPUT_DIR = LETTER_A_VISUAL_INSPECTION_DIR / "annotation_review"
 GROUP = "Addicted_Dependent_Hooked"
 FILENAMES = [
     f"{GROUP}.mp4",
