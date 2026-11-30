@@ -43,17 +43,23 @@ from tqdm import tqdm
 # CONFIGURATION
 # ============================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parent
+from config import (
+    SELECTED_FRAMES_DIR,
+    HAND_LANDMARKER_MODEL,
+    FACE_LANDMARKER_MODEL,
+    POSE_LANDMARKER_MODEL,
+    LETTER_A_LANDMARK_DIR,
+    LETTER_A_LOG_DIR,
+)
 
-INPUT_DIR = PROJECT_ROOT / "dynamic_selection" / "A" / "selected_frames"
-MODEL_DIR = PROJECT_ROOT / "models"
+INPUT_DIR = SELECTED_FRAMES_DIR
 
-HAND_MODEL = MODEL_DIR / "hand_landmarker.task"
-FACE_MODEL = MODEL_DIR / "face_landmarker.task"
-POSE_MODEL = MODEL_DIR / "pose_landmarker_lite.task"
+HAND_MODEL = HAND_LANDMARKER_MODEL
+FACE_MODEL = FACE_LANDMARKER_MODEL
+POSE_MODEL = POSE_LANDMARKER_MODEL
 
-OUTPUT_DIR = PROJECT_ROOT / "landmark_data" / "A"
-LOG_DIR = PROJECT_ROOT / "logs" / "A"
+OUTPUT_DIR = LETTER_A_LANDMARK_DIR
+LOG_DIR = LETTER_A_LOG_DIR
 
 # Pilot only. Set to None after validating the pilot.
 MAX_VIDEOS = 10
