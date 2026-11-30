@@ -1,0 +1,10 @@
+# Smart Samvada — direct runtime dependencies
+# Versions captured from the working isl_env on the user's machine.
+# The project scripts use cv2; MediaPipe depends on opencv-contrib-python.
+# Do not list opencv-python alongside opencv-contrib-python: both provide cv2.
+
+numpy==2.5.4
+opencv-contrib-python==5.0.0.93
+mediapipe==1.2.0
+pandas==3.1.0
+tqdm==4.70.1
