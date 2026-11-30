@@ -38,6 +38,8 @@ from typing import Any
 
 import numpy as np
 
+from config import LETTER_A_LANDMARK_DIR, PROJECT_ROOT, QUALITY_REPORTS_DIR
+
 
 def safe_float(value: Any) -> float | None:
     """Convert a value to a JSON/CSV-friendly float."""
@@ -351,12 +353,12 @@ def main() -> int:
     )
     parser.add_argument(
         "--input",
-        default="landmark_data/A",
+        default=str(LETTER_A_LANDMARK_DIR),
         help="Input folder containing one subfolder per video (default: landmark_data/A)",
     )
     parser.add_argument(
         "--output",
-        default="quality_reports/A",
+        default=str(QUALITY_REPORTS_DIR / "A"),
         help="Output report folder (default: quality_reports/A)",
     )
     parser.add_argument(
@@ -367,9 +369,10 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    project_root = Path(__file__).resolve().parent
-    input_root = (project_root / args.input).resolve()
-    output_root = (project_root / args.output).resolve()
+    input_arg = Path(args.input).expanduser()
+    output_arg = Path(args.output).expanduser()
+    input_root = (input_arg if input_arg.is_absolute() else PROJECT_ROOT / input_arg).resolve()
+    output_root = (output_arg if output_arg.is_absolute() else PROJECT_ROOT / output_arg).resolve()
 
     if not 0.0 <= args.confidence_threshold <= 1.0:
         print("ERROR: --confidence-threshold must be between 0 and 1.")

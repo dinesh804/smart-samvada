@@ -33,14 +33,10 @@ from typing import Any
 import numpy as np
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-INPUT_ROOT = PROJECT_ROOT / "landmark_data" / "A"
-OUTPUT_ROOT = (
-    PROJECT_ROOT
-    / "quality_reports"
-    / "A_v2"
-    / "hand_preprocessing_audit"
-)
+from config import LETTER_A_LANDMARK_DIR, QUALITY_REPORTS_A_V2_DIR
+
+INPUT_ROOT = LETTER_A_LANDMARK_DIR
+OUTPUT_ROOT = QUALITY_REPORTS_A_V2_DIR / "hand_preprocessing_audit"
 
 # Conservative thresholds. These are audit labels, not deletion rules.
 MIN_LANDMARKS_FOR_USABLE_HAND = 15

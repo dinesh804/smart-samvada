@@ -26,8 +26,9 @@ import sys
 import numpy as np
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-LANDMARK_ROOT = PROJECT_ROOT / "landmark_data" / "A"
+from config import LETTER_A_LANDMARK_DIR
+
+LANDMARK_ROOT = LETTER_A_LANDMARK_DIR
 
 
 def audit_video(npz_path: Path) -> dict:

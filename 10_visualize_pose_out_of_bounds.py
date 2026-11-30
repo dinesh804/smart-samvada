@@ -28,9 +28,11 @@ import re
 import cv2
 import numpy as np
 
-DETAILS_CSV = Path("quality_reports/A_v2/pose_visible_oob_details.csv")
-FRAMES_ROOT = Path("dynamic_selection/A/selected_frames")
-OUTPUT_ROOT = Path("quality_reports/A_v2/pose_visual_inspection")
+from config import LETTER_A_LANDMARK_DIR, QUALITY_REPORTS_A_V2_DIR, SELECTED_FRAMES_DIR
+
+DETAILS_CSV = QUALITY_REPORTS_A_V2_DIR / "pose_visible_oob_details.csv"
+FRAMES_ROOT = SELECTED_FRAMES_DIR
+OUTPUT_ROOT = QUALITY_REPORTS_A_V2_DIR / "pose_visual_inspection"
 
 # MediaPipe Pose landmark connections (33-point pose model).
 POSE_CONNECTIONS = [
@@ -190,7 +192,7 @@ def main():
 
             h, w = image.shape[:2]
             # Show the pose skeleton and in-frame landmarks from the saved NPZ.
-            npz_path = Path("landmark_data/A") / video / "landmarks.npz"
+            npz_path = LETTER_A_LANDMARK_DIR / video / "landmarks.npz"
             if npz_path.exists():
                 with np.load(npz_path, allow_pickle=False) as data:
                     pose = data["pose_landmarks"]

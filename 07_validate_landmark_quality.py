@@ -2,7 +2,9 @@ from pathlib import Path
 import numpy as np
 import json
 
-ROOT = Path("landmark_data/A")
+from config import LETTER_A_LANDMARK_DIR
+
+ROOT = LETTER_A_LANDMARK_DIR
 
 KEYS = [
     "hand_landmarks",

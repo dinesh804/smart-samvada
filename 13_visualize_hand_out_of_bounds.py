@@ -26,10 +26,12 @@ import re
 import cv2
 import numpy as np
 
-DETAILS = Path("quality_reports/A_v2/hand_quality/hand_oob_frame_details.csv")
-FRAME_ROOT = Path("dynamic_selection/A/selected_frames")
-LANDMARK_ROOT = Path("landmark_data/A")
-OUTPUT = Path("quality_reports/A_v2/hand_visual_inspection")
+from config import LETTER_A_LANDMARK_DIR, QUALITY_REPORTS_A_V2_DIR, SELECTED_FRAMES_DIR
+
+DETAILS = QUALITY_REPORTS_A_V2_DIR / "hand_quality" / "hand_oob_frame_details.csv"
+FRAME_ROOT = SELECTED_FRAMES_DIR
+LANDMARK_ROOT = LETTER_A_LANDMARK_DIR
+OUTPUT = QUALITY_REPORTS_A_V2_DIR / "hand_visual_inspection"
 
 HAND_NAMES = [
     "wrist",

@@ -23,8 +23,10 @@ import csv
 from collections import defaultdict
 import numpy as np
 
-ROOT = Path("landmark_data/A")
-OUT = Path("quality_reports/A_v2/hand_quality")
+from config import LETTER_A_LANDMARK_DIR, QUALITY_REPORTS_A_V2_DIR
+
+ROOT = LETTER_A_LANDMARK_DIR
+OUT = QUALITY_REPORTS_A_V2_DIR / "hand_quality"
 
 LANDMARK_NAMES = [
     "wrist",

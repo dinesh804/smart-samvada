@@ -50,6 +50,8 @@ from typing import Any
 
 import numpy as np
 
+from config import LETTER_A_LANDMARK_DIR, PROJECT_ROOT, QUALITY_REPORTS_A_V2_DIR
+
 
 def safe_float(value: Any) -> float | None:
     try:
@@ -405,8 +407,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Refined Smart Samvada landmark quality assessment."
     )
-    parser.add_argument("--input", default="landmark_data/A")
-    parser.add_argument("--output", default="quality_reports/A_v2")
+    parser.add_argument("--input", default=str(LETTER_A_LANDMARK_DIR))
+    parser.add_argument("--output", default=str(QUALITY_REPORTS_A_V2_DIR))
     parser.add_argument("--pose-visibility-threshold", type=float, default=0.50)
     parser.add_argument("--slight-tolerance", type=float, default=0.02)
     parser.add_argument("--severe-tolerance", type=float, default=0.05)
@@ -417,9 +419,10 @@ def main() -> int:
     if args.slight_tolerance < 0 or args.severe_tolerance <= args.slight_tolerance:
         parser.error("Require 0 <= slight-tolerance < severe-tolerance")
 
-    project_root = Path(__file__).resolve().parent
-    input_root = (project_root / args.input).resolve()
-    output_root = (project_root / args.output).resolve()
+    input_arg = Path(args.input).expanduser()
+    output_arg = Path(args.output).expanduser()
+    input_root = (input_arg if input_arg.is_absolute() else PROJECT_ROOT / input_arg).resolve()
+    output_root = (output_arg if output_arg.is_absolute() else PROJECT_ROOT / output_arg).resolve()
 
     print("=" * 72)
     print("SMART SAMVADA - COMPREHENSIVE LANDMARK QUALITY ASSESSMENT V2")

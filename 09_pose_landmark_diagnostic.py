@@ -13,8 +13,10 @@ import csv
 import json
 import numpy as np
 
-ROOT = Path("landmark_data/A")
-OUTPUT_DIR = Path("quality_reports/A_v2")
+from config import LETTER_A_LANDMARK_DIR, QUALITY_REPORTS_A_V2_DIR
+
+ROOT = LETTER_A_LANDMARK_DIR
+OUTPUT_DIR = QUALITY_REPORTS_A_V2_DIR
 VISIBILITY_THRESHOLD = 0.50
 
 POSE_LANDMARK_NAMES = [
