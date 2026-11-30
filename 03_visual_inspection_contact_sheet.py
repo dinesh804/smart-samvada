@@ -29,22 +29,16 @@ from datetime import datetime
 # 1. PROJECT CONFIGURATION
 # =====================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-
-VIDEO_DIR = PROJECT_ROOT / "dataset/A"
-
-OUTPUT_DIR = PROJECT_ROOT / "visual_inspection/A"
+from config import (
+    LETTER_A_VIDEO_DIR as VIDEO_DIR,
+    LETTER_A_VISUAL_INSPECTION_DIR as OUTPUT_DIR,
+    LETTER_A_LOG_DIR as LOG_DIR,
+    LETTER_A_METADATA_DIR,
+)
 
 FRAME_DIR = OUTPUT_DIR / "frames"
-
 CONTACT_SHEET_DIR = OUTPUT_DIR / "contact_sheets"
-
-LOG_DIR = PROJECT_ROOT / "logs/A"
-
-REPORT_FILE = (
-    PROJECT_ROOT
-    / "metadata/A/visual_inspection_report.csv"
-)
+REPORT_FILE = LETTER_A_METADATA_DIR / "visual_inspection_report.csv"
 
 
 # =====================================================

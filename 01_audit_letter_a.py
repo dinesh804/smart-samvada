@@ -28,13 +28,11 @@ from datetime import datetime
 # 1. PROJECT CONFIGURATION
 # =====================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-
-# Updated dataset path
-VIDEO_DIR = PROJECT_ROOT / "dataset/A"
-
-OUTPUT_DIR = PROJECT_ROOT / "metadata/A"
-LOG_DIR = PROJECT_ROOT / "logs/A"
+from config import (
+    LETTER_A_VIDEO_DIR as VIDEO_DIR,
+    LETTER_A_METADATA_DIR as OUTPUT_DIR,
+    LETTER_A_LOG_DIR as LOG_DIR,
+)
 
 AUDIT_FILE = OUTPUT_DIR / "video_audit.csv"
 SUMMARY_FILE = OUTPUT_DIR / "audit_summary.csv"
