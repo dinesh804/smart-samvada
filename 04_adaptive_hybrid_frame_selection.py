@@ -9,21 +9,27 @@ import mediapipe as mp
 from pathlib import Path
 from tqdm import tqdm
 
+from config import (
+    HAND_LANDMARKER_MODEL,
+    LETTER_A_DYNAMIC_SELECTION_DIR,
+    LETTER_A_LOG_DIR,
+    LETTER_A_METADATA_DIR,
+    LETTER_A_VIDEO_DIR,
+    SELECTED_FRAMES_DIR,
+)
+
 
 # ============================================================
 # 1. PROJECT CONFIGURATION
 # ============================================================
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-VIDEO_DIR = PROJECT_ROOT / "dataset" / "A"
-
-MODEL_PATH = (PROJECT_ROOT / "models" / "hand_landmarker.task").resolve()
-
-OUTPUT_DIR = PROJECT_ROOT / "dynamic_selection" / "A"
-FRAME_DIR = OUTPUT_DIR / "selected_frames"
-
-METADATA_DIR = PROJECT_ROOT / "metadata" / "A"
-LOG_DIR = PROJECT_ROOT / "logs" / "A"
+# All project paths are maintained centrally in config.py.
+VIDEO_DIR = LETTER_A_VIDEO_DIR
+MODEL_PATH = HAND_LANDMARKER_MODEL
+OUTPUT_DIR = LETTER_A_DYNAMIC_SELECTION_DIR
+FRAME_DIR = SELECTED_FRAMES_DIR
+METADATA_DIR = LETTER_A_METADATA_DIR
+LOG_DIR = LETTER_A_LOG_DIR
 
 for folder in (OUTPUT_DIR, FRAME_DIR, METADATA_DIR, LOG_DIR):
     folder.mkdir(parents=True, exist_ok=True)
