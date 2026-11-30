@@ -21,11 +21,11 @@ import json
 import sys
 import numpy as np
 import pandas as pd
+from config import LETTER_A_METADATA_DIR, TRANSITION_EXPERIMENT_DIR
 
-ROOT = Path(__file__).resolve().parent
-ANALYSIS = ROOT / "metadata" / "A" / "dynamic_frame_analysis.csv"
-BASELINE = ROOT / "metadata" / "A" / "dynamic_frame_selection.csv"
-OUT = ROOT / "transition_aware_experiment" / "automatic_prototype"
+ANALYSIS = LETTER_A_METADATA_DIR / "dynamic_frame_analysis.csv"
+BASELINE = LETTER_A_METADATA_DIR / "dynamic_frame_selection.csv"
+OUT = TRANSITION_EXPERIMENT_DIR / "automatic_prototype"
 
 VIDEO = "A_bird_in_the_hand_is_worth_two_in_the_bush.mp4"
 INTERVALS = {

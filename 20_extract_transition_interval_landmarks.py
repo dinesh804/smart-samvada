@@ -23,6 +23,7 @@ import sys
 import cv2
 import numpy as np
 import pandas as pd
+from config import PROJECT_ROOT, LETTER_A_VIDEO_DIR, LETTER_A_METADATA_DIR, HAND_LANDMARKER_MODEL, TRANSITION_EXPERIMENT_DIR
 
 try:
     import mediapipe as mp
@@ -35,17 +36,16 @@ except Exception as exc:
     sys.exit(1)
 
 
-ROOT = Path(__file__).resolve().parent
 VIDEO_NAME = "A_bird_in_the_hand_is_worth_two_in_the_bush.mp4"
 VIDEO_PATHS = [
-    ROOT / "data" / "A" / VIDEO_NAME,
-    ROOT / "dataset" / "A" / VIDEO_NAME,
-    ROOT / "videos" / "A" / VIDEO_NAME,
-    ROOT / "A" / VIDEO_NAME,
+    PROJECT_ROOT / "data" / "A" / VIDEO_NAME,
+    LETTER_A_VIDEO_DIR / VIDEO_NAME,
+    PROJECT_ROOT / "videos" / "A" / VIDEO_NAME,
+    PROJECT_ROOT / "A" / VIDEO_NAME,
 ]
-ANALYSIS_CSV = ROOT / "metadata" / "A" / "dynamic_frame_analysis.csv"
-MODEL_PATH = ROOT / "models" / "hand_landmarker.task"
-OUTPUT_DIR = ROOT / "transition_aware_experiment" / "landmark_extraction"
+ANALYSIS_CSV = LETTER_A_METADATA_DIR / "dynamic_frame_analysis.csv"
+MODEL_PATH = HAND_LANDMARKER_MODEL
+OUTPUT_DIR = TRANSITION_EXPERIMENT_DIR / "landmark_extraction"
 
 INTERVALS = [(806, 842), (966, 992)]
 NUM_HANDS = 2

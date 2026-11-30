@@ -13,10 +13,10 @@ from pathlib import Path
 import json
 import sys
 import pandas as pd
+from config import LETTER_A_METADATA_DIR, TRANSITION_EXPERIMENT_DIR
 
-ROOT = Path(__file__).resolve().parent
-ANALYSIS = ROOT / "metadata" / "A" / "dynamic_frame_analysis.csv"
-BASELINE = ROOT / "metadata" / "A" / "dynamic_frame_selection.csv"
+ANALYSIS = LETTER_A_METADATA_DIR / "dynamic_frame_analysis.csv"
+BASELINE = LETTER_A_METADATA_DIR / "dynamic_frame_selection.csv"
 
 VIDEO = "A_bird_in_the_hand_is_worth_two_in_the_bush.mp4"
 START, END = 966, 992
@@ -25,7 +25,7 @@ START, END = 966, 992
 # observed hand movement. These are not yet expert-validated labels.
 CANDIDATES = [966, 970, 974, 978, 982, 986, 990, 992]
 
-OUT = ROOT / "transition_aware_experiment" / "bird_966_992"
+OUT = TRANSITION_EXPERIMENT_DIR / "bird_966_992"
 
 
 def fail(message):

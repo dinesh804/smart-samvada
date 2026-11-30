@@ -21,10 +21,10 @@ import json
 import sys
 import numpy as np
 import pandas as pd
+from config import TRANSITION_EXPERIMENT_DIR
 
-ROOT = Path(__file__).resolve().parent
-INPUT = ROOT / "transition_aware_experiment" / "corrected_landmark_audit" / "corrected_interval_transition_scores.csv"
-OUT = ROOT / "transition_aware_experiment" / "selector_v3"
+INPUT = TRANSITION_EXPERIMENT_DIR / "corrected_landmark_audit" / "corrected_interval_transition_scores.csv"
+OUT = TRANSITION_EXPERIMENT_DIR / "selector_v3"
 
 MAX_SELECTED_PER_INTERVAL = 8
 MIN_ROW_GAP = 2  # at least two analysed rows between selected candidates

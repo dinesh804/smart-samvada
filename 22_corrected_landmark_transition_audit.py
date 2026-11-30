@@ -20,11 +20,11 @@ import json
 import sys
 import numpy as np
 import pandas as pd
+from config import LETTER_A_METADATA_DIR, TRANSITION_EXPERIMENT_DIR
 
-ROOT = Path(__file__).resolve().parent
-NPZ_PATH = ROOT / "transition_aware_experiment" / "landmark_extraction" / "bird_transition_interval_hand_landmarks.npz"
-ANALYSIS_CSV = ROOT / "metadata" / "A" / "dynamic_frame_analysis.csv"
-OUT = ROOT / "transition_aware_experiment" / "corrected_landmark_audit"
+NPZ_PATH = TRANSITION_EXPERIMENT_DIR / "landmark_extraction" / "bird_transition_interval_hand_landmarks.npz"
+ANALYSIS_CSV = LETTER_A_METADATA_DIR / "dynamic_frame_analysis.csv"
+OUT = TRANSITION_EXPERIMENT_DIR / "corrected_landmark_audit"
 VIDEO = "A_bird_in_the_hand_is_worth_two_in_the_bush.mp4"
 INTERVALS = {"bird_806_842": (806, 842), "bird_966_992": (966, 992)}
 

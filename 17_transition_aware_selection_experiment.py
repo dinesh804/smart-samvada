@@ -16,11 +16,11 @@ import json
 import sys
 
 import pandas as pd
+from config import PROJECT_ROOT, LETTER_A_METADATA_DIR, TRANSITION_EXPERIMENT_DIR
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent
-ANALYSIS_CSV = PROJECT_ROOT / "metadata" / "A" / "dynamic_frame_analysis.csv"
-BASELINE_CSV = PROJECT_ROOT / "metadata" / "A" / "dynamic_frame_selection.csv"
+ANALYSIS_CSV = LETTER_A_METADATA_DIR / "dynamic_frame_analysis.csv"
+BASELINE_CSV = LETTER_A_METADATA_DIR / "dynamic_frame_selection.csv"
 
 VIDEO_NAME = "A_bird_in_the_hand_is_worth_two_in_the_bush.mp4"
 START_FRAME = 806
@@ -30,7 +30,7 @@ END_FRAME = 842
 # These are candidates for human review, not automatically validated signs.
 TRANSITION_AWARE_CANDIDATES = [806, 810, 816, 822, 824, 828, 834, 838, 842]
 
-OUTPUT_DIR = PROJECT_ROOT / "transition_aware_experiment" / "bird_806_842"
+OUTPUT_DIR = TRANSITION_EXPERIMENT_DIR / "bird_806_842"
 
 
 def stop(message: str) -> None:
