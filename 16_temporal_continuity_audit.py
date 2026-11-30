@@ -33,10 +33,15 @@ from typing import Any
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
-LANDMARK_ROOT = ROOT / "landmark_data" / "A"
-ANALYSIS_CSV = ROOT / "metadata" / "A" / "dynamic_frame_analysis.csv"
-OUTPUT_ROOT = ROOT / "quality_reports" / "A_v2" / "temporal_continuity"
+from config import (
+    LETTER_A_LANDMARK_DIR,
+    LETTER_A_METADATA_DIR,
+    QUALITY_REPORTS_A_V2_DIR,
+)
+
+LANDMARK_ROOT = LETTER_A_LANDMARK_DIR
+ANALYSIS_CSV = LETTER_A_METADATA_DIR / "dynamic_frame_analysis.csv"
+OUTPUT_ROOT = QUALITY_REPORTS_A_V2_DIR / "temporal_continuity"
 
 # Diagnostic thresholds only; they do not automatically reject frames/videos.
 GAP_REVIEW_SECONDS = 1.0

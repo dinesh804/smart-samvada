@@ -13,7 +13,7 @@ Outputs:
     temporal_hand_audit_summary.json
 
 Run from project root:
-  python 15_temporal_hand_sequence_audit.py
+  python 15_temporal_hand_sequence_audit_v2.py
 """
 
 from __future__ import annotations
@@ -25,9 +25,10 @@ from typing import Any
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
-INPUT_ROOT = ROOT / "landmark_data" / "A"
-OUTPUT_ROOT = ROOT / "quality_reports" / "A_v2" / "temporal_hand_audit"
+from config import LETTER_A_LANDMARK_DIR, QUALITY_REPORTS_A_V2_DIR
+
+INPUT_ROOT = LETTER_A_LANDMARK_DIR
+OUTPUT_ROOT = QUALITY_REPORTS_A_V2_DIR / "temporal_hand_audit"
 
 # Provisional diagnostic thresholds only; not automatic rejection criteria.
 MAX_NORMALIZED_SPEED_REVIEW = 2.0   # normalized image widths/heights per second
