@@ -5,13 +5,12 @@ import json
 import cv2
 import numpy as np
 import pandas as pd
+from config import EXPERIMENT7_V5_1_RESULTS_DIR, LETTER_A_METADATA_DIR, LETTER_A_VIDEO_DIR, TRANSITION_EXPERIMENT_DIR
 
-ROOT = Path(__file__).resolve().parent
-EXP = ROOT / "transition_aware_experiment"
-V51_CSV = EXP / "experiment7_v5_1_results" / "experiment7_v5_1_selected_frames.csv"
-BASELINE_CSV = ROOT / "metadata" / "A" / "dynamic_frame_selection.csv"
-VIDEO_DIR = ROOT / "dataset" / "A"
-OUT = EXP / "experiment7_v5_1_visual_validation"
+V51_CSV = EXPERIMENT7_V5_1_RESULTS_DIR / "experiment7_v5_1_selected_frames.csv"
+BASELINE_CSV = LETTER_A_METADATA_DIR / "dynamic_frame_selection.csv"
+VIDEO_DIR = LETTER_A_VIDEO_DIR
+OUT = TRANSITION_EXPERIMENT_DIR / "experiment7_v5_1_visual_validation"
 OUT.mkdir(parents=True, exist_ok=True)
 
 def col(df, names):

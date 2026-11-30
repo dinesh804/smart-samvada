@@ -34,11 +34,11 @@ import json
 import sys
 import numpy as np
 import pandas as pd
+from config import EXPERIMENT7_LANDMARKS_DIR, LETTER_A_METADATA_DIR, EXPERIMENT7_V4_RESULTS_DIR
 
-ROOT = Path(__file__).resolve().parent
-LANDMARK_ROOT = ROOT / "transition_aware_experiment" / "experiment7_landmarks"
-BASELINE_CSV = ROOT / "metadata" / "A" / "dynamic_frame_selection.csv"
-OUT = ROOT / "transition_aware_experiment" / "experiment7_v4_results"
+LANDMARK_ROOT = EXPERIMENT7_LANDMARKS_DIR
+BASELINE_CSV = LETTER_A_METADATA_DIR / "dynamic_frame_selection.csv"
+OUT = EXPERIMENT7_V4_RESULTS_DIR
 
 VIDEO_NAMES = [
     "A-roll.mp4",

@@ -15,12 +15,12 @@ import json
 import math
 import numpy as np
 import pandas as pd
+from config import TRANSITION_EXPERIMENT_DIR, EXPERIMENT7_LANDMARKS_DIR, LETTER_A_METADATA_DIR, EXPERIMENT7_V5_RESULTS_DIR
 
-ROOT = Path(__file__).resolve().parent
-EXP = ROOT / "transition_aware_experiment"
-LANDMARK_ROOT = EXP / "experiment7_landmarks"
-MOTION_CSV = ROOT / "metadata" / "A" / "dynamic_frame_analysis.csv"
-OUT = EXP / "experiment7_v5_results"
+EXP = TRANSITION_EXPERIMENT_DIR
+LANDMARK_ROOT = EXPERIMENT7_LANDMARKS_DIR
+MOTION_CSV = LETTER_A_METADATA_DIR / "dynamic_frame_analysis.csv"
+OUT = EXPERIMENT7_V5_RESULTS_DIR
 
 TARGET_FPS = 1.5
 MIN_FRAMES = 8

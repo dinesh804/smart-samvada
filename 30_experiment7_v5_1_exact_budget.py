@@ -4,11 +4,11 @@ from pathlib import Path
 import json, math
 import numpy as np
 import pandas as pd
+from config import TRANSITION_EXPERIMENT_DIR, EXPERIMENT7_V5_RESULTS_DIR, EXPERIMENT7_V5_1_RESULTS_DIR
 
-ROOT = Path(__file__).resolve().parent
-EXP = ROOT / "transition_aware_experiment"
-SRC = EXP / "experiment7_v5_results"
-OUT = EXP / "experiment7_v5_1_results"
+EXP = TRANSITION_EXPERIMENT_DIR
+SRC = EXPERIMENT7_V5_RESULTS_DIR
+OUT = EXPERIMENT7_V5_1_RESULTS_DIR
 SCORES = SRC / "experiment7_v5_frame_scores.csv"
 TARGET_FPS, MIN_FRAMES, MAX_FRAMES = 1.5, 8, 60
 

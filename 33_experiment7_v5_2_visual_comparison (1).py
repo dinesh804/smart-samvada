@@ -5,13 +5,12 @@ import json
 import cv2
 import numpy as np
 import pandas as pd
+from config import EXPERIMENT7_V5_2_RESULTS_DIR, EXPERIMENT7_V5_1_RESULTS_DIR, LETTER_A_VIDEO_DIR, TRANSITION_EXPERIMENT_DIR
 
-ROOT = Path(__file__).resolve().parent
-EXP = ROOT / "transition_aware_experiment"
-V52_CSV = EXP / "experiment7_v5_2_results" / "experiment7_v5_2_selected_frames.csv"
-V51_CSV = EXP / "experiment7_v5_1_results" / "experiment7_v5_1_selected_frames.csv"
-VIDEO_DIR = ROOT / "dataset" / "A"
-OUT = EXP / "experiment7_v5_2_visual_validation"
+V52_CSV = EXPERIMENT7_V5_2_RESULTS_DIR / "experiment7_v5_2_selected_frames.csv"
+V51_CSV = EXPERIMENT7_V5_1_RESULTS_DIR / "experiment7_v5_1_selected_frames.csv"
+VIDEO_DIR = LETTER_A_VIDEO_DIR
+OUT = TRANSITION_EXPERIMENT_DIR / "experiment7_v5_2_visual_validation"
 
 def find_col(df, names):
     lookup = {str(c).lower(): c for c in df.columns}

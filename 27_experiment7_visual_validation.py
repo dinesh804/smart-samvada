@@ -9,13 +9,13 @@ from pathlib import Path
 import json
 import cv2
 import pandas as pd
+from config import EXPERIMENT7_V4_RESULTS_DIR, LETTER_A_METADATA_DIR, LETTER_A_VIDEO_DIR, TRANSITION_EXPERIMENT_DIR
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
-V4_DIR = ROOT / "transition_aware_experiment" / "experiment7_v4_results"
-BASELINE_CSV = ROOT / "metadata" / "A" / "dynamic_frame_selection.csv"
-VIDEO_DIR = ROOT / "dataset" / "A"
-OUT_DIR = ROOT / "transition_aware_experiment" / "experiment7_visual_validation"
+V4_DIR = EXPERIMENT7_V4_RESULTS_DIR
+BASELINE_CSV = LETTER_A_METADATA_DIR / "dynamic_frame_selection.csv"
+VIDEO_DIR = LETTER_A_VIDEO_DIR
+OUT_DIR = TRANSITION_EXPERIMENT_DIR / "experiment7_visual_validation"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 def find_col(df, candidates, required=True):

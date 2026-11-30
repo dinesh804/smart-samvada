@@ -11,13 +11,12 @@ import json, math
 import cv2
 import numpy as np
 import pandas as pd
+from config import EXPERIMENT7_V5_RESULTS_DIR, EXPERIMENT7_LANDMARKS_DIR, LETTER_A_VIDEO_DIR, EXPERIMENT7_V5_2_RESULTS_DIR
 
-ROOT = Path(__file__).resolve().parent
-EXP = ROOT / "transition_aware_experiment"
-SCORES_CSV = EXP / "experiment7_v5_results" / "experiment7_v5_frame_scores.csv"
-LANDMARK_ROOT = EXP / "experiment7_landmarks"
-VIDEO_ROOT = ROOT / "dataset" / "A"
-OUT = EXP / "experiment7_v5_2_results"
+SCORES_CSV = EXPERIMENT7_V5_RESULTS_DIR / "experiment7_v5_frame_scores.csv"
+LANDMARK_ROOT = EXPERIMENT7_LANDMARKS_DIR
+VIDEO_ROOT = LETTER_A_VIDEO_DIR
+OUT = EXPERIMENT7_V5_2_RESULTS_DIR
 
 TARGET_FPS = 1.5
 MIN_FRAMES = 8

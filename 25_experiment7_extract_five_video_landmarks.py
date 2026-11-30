@@ -24,6 +24,7 @@ import sys
 import cv2
 import numpy as np
 import pandas as pd
+from config import LETTER_A_VIDEO_DIR, LETTER_A_METADATA_DIR, HAND_LANDMARKER_MODEL, EXPERIMENT7_LANDMARKS_DIR
 
 try:
     import mediapipe as mp
@@ -34,11 +35,10 @@ except Exception as exc:
     print(f"Details: {exc}")
     sys.exit(1)
 
-ROOT = Path(__file__).resolve().parent
-DATA_DIR = ROOT / "dataset" / "A"
-ANALYSIS_CSV = ROOT / "metadata" / "A" / "dynamic_frame_analysis.csv"
-MODEL_PATH = ROOT / "models" / "hand_landmarker.task"
-OUT_ROOT = ROOT / "transition_aware_experiment" / "experiment7_landmarks"
+DATA_DIR = LETTER_A_VIDEO_DIR
+ANALYSIS_CSV = LETTER_A_METADATA_DIR / "dynamic_frame_analysis.csv"
+MODEL_PATH = HAND_LANDMARKER_MODEL
+OUT_ROOT = EXPERIMENT7_LANDMARKS_DIR
 
 # Five videos selected for varied framing, motion, and hand-visibility conditions.
 VIDEO_NAMES = [
