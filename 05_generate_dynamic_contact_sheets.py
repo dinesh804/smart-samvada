@@ -7,7 +7,7 @@ from pathlib import Path
 # CONFIGURATION
 # --------------------------------------------------
 
-PROJECT_ROOT = Path("/home/administrator/ISL_AI_System")
+PROJECT_ROOT = Path(__file__).resolve().parent
 
 INPUT_DIR = PROJECT_ROOT / "dynamic_selection/A/selected_frames"
 OUTPUT_DIR = PROJECT_ROOT / "visual_inspection/A/dynamic_contact_sheets"

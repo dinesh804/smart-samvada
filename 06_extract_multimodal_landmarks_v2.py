@@ -43,7 +43,7 @@ from tqdm import tqdm
 # CONFIGURATION
 # ============================================================
 
-PROJECT_ROOT = Path("/home/administrator/ISL_AI_System")
+PROJECT_ROOT = Path(__file__).resolve().parent
 
 INPUT_DIR = PROJECT_ROOT / "dynamic_selection" / "A" / "selected_frames"
 MODEL_DIR = PROJECT_ROOT / "models"

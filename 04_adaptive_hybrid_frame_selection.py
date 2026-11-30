@@ -14,7 +14,7 @@ from tqdm import tqdm
 # 1. PROJECT CONFIGURATION
 # ============================================================
 
-PROJECT_ROOT = Path("/home/administrator/ISL_AI_System")
+PROJECT_ROOT = Path(__file__).resolve().parent
 VIDEO_DIR = PROJECT_ROOT / "dataset" / "A"
 
 MODEL_PATH = (PROJECT_ROOT / "models" / "hand_landmarker.task").resolve()

@@ -28,7 +28,7 @@ from datetime import datetime
 # 1. PROJECT CONFIGURATION
 # =====================================================
 
-PROJECT_ROOT = Path("/home/administrator/ISL_AI_System")
+PROJECT_ROOT = Path(__file__).resolve().parent
 
 # Updated dataset path
 VIDEO_DIR = PROJECT_ROOT / "dataset/A"
