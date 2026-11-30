@@ -12,7 +12,6 @@ V52_CSV = EXP / "experiment7_v5_2_results" / "experiment7_v5_2_selected_frames.c
 V51_CSV = EXP / "experiment7_v5_1_results" / "experiment7_v5_1_selected_frames.csv"
 VIDEO_DIR = ROOT / "dataset" / "A"
 OUT = EXP / "experiment7_v5_2_visual_validation"
-OUT.mkdir(parents=True, exist_ok=True)
 
 def find_col(df, names):
     lookup = {str(c).lower(): c for c in df.columns}
@@ -21,7 +20,19 @@ def find_col(df, names):
             return lookup[name.lower()]
     raise ValueError(f"Missing column among {names}; available: {list(df.columns)}")
 
+def parse_bool(value):
+    """Parse CSV boolean values without treating the string 'False' as True."""
+    if pd.isna(value):
+        return False
+    if isinstance(value, (bool, np.bool_)):
+        return bool(value)
+    if isinstance(value, (int, float, np.integer, np.floating)):
+        return bool(value)
+    return str(value).strip().lower() in {"true", "1", "yes", "y"}
+
+
 def standardise(path):
+    """Normalise common columns while preserving V5.2 diagnostic fields."""
     df = pd.read_csv(path)
     vc = find_col(df, ["video", "video_name", "filename"])
     fc = find_col(df, ["frame_index", "frame"])
@@ -30,7 +41,23 @@ def standardise(path):
         "video": df[vc].astype(str).map(lambda x: Path(x).name),
         "frame_index": pd.to_numeric(df[fc], errors="coerce"),
         "timestamp_seconds": pd.to_numeric(df[tc], errors="coerce")
-    }).dropna(subset=["frame_index", "timestamp_seconds"])
+    }, index=df.index)
+    out = out.dropna(subset=["frame_index", "timestamp_seconds"])
+
+    # The original standardisation step discarded these V5.2-only columns,
+    # making the boundary count below always unavailable. Preserve them.
+    if "visual_segment_boundary" in df.columns:
+        out["visual_segment_boundary"] = df.loc[
+            out.index, "visual_segment_boundary"
+        ].map(parse_bool)
+    if "visual_histogram_change" in df.columns:
+        out["visual_histogram_change"] = pd.to_numeric(
+            df.loc[out.index, "visual_histogram_change"], errors="coerce"
+        )
+    if "activity_score" in df.columns:
+        out["activity_score"] = pd.to_numeric(
+            df.loc[out.index, "activity_score"], errors="coerce"
+        )
     return out
 
 def contact_sheet(video_path, rows, output_path, label):
@@ -71,6 +98,7 @@ def contact_sheet(video_path, rows, output_path, label):
     return len(tiles)
 
 def main():
+    OUT.mkdir(parents=True, exist_ok=True)
     for p in (V52_CSV, V51_CSV):
         if not p.exists():
             raise FileNotFoundError(p)
